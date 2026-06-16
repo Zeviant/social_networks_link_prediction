@@ -1,0 +1,2 @@
+negative_type,positive_count,negative_count,roc_auc,average_precision
+twohop,3000,3000,0.75184,0.752824

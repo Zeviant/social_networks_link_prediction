@@ -1,0 +1,17 @@
+# Local data extracted from the BlueTempNet archives
+data/metadata_to_share/
+data/networks_to_share/
+data/*.zip
+
+# Regenerated caches
+processed/
+
+# Python/runtime artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local temporary files
+.tmp_slides*/
+*.log
+

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Feature engineering map for Bluesky link prediction</title>
+  <desc id="desc">A grouped map of the 92 pair-level features used by the final LightGBM LambdaRank link prediction model.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f80ed"/>
+      <stop offset="1" stop-color="#40d8e8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1bbf7a"/>
+      <stop offset="1" stop-color="#7be495"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9f1c"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b1f3a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .title { font: 850 48px Segoe UI, Arial, sans-serif; fill: #10243e; letter-spacing: 0; }
+      .subtitle { font: 400 24px Segoe UI, Arial, sans-serif; fill: #526b89; letter-spacing: 0; }
+      .card { fill: rgba(255,255,255,0.94); stroke: #d8e7f7; stroke-width: 2; }
+      .card-title { font: 850 22px Segoe UI, Arial, sans-serif; fill: #10243e; letter-spacing: 0; }
+      .count { font: 850 16px Segoe UI, Arial, sans-serif; fill: #ffffff; letter-spacing: 0; }
+      .why { font: 600 14px Segoe UI, Arial, sans-serif; fill: #607891; letter-spacing: 0; }
+      .feature { font: 600 11.4px Consolas, "Courier New", monospace; fill: #243a55; letter-spacing: 0; }
+      .footer { font: 500 18px Segoe UI, Arial, sans-serif; fill: #526b89; letter-spacing: 0; }
+      .legend { font: 800 16px Segoe UI, Arial, sans-serif; fill: #526b89; letter-spacing: 0; }
+      .pill { fill: #10243e; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1050" fill="#f8fbff"/>
+
+  <text x="70" y="78" class="title">Feature Engineering for Link Prediction</text>
+  <text x="72" y="116" class="subtitle">Final plain LightGBM LambdaRank model: 92 pair-level features computed only from historical data.</text>
+
+  <g transform="translate(70 160)">
+    <!-- Topology -->
+    <rect x="0" y="0" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="22" y="22" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="74" y="44" text-anchor="middle" class="count">23 features</text>
+    <text x="144" y="45" class="card-title">Graph topology</text>
+    <text x="24" y="78" class="why">How close are u and v in the visible follow graph?</text>
+    <text x="24" y="122" class="feature">reverse_follow_visible</text>
+    <text x="24" y="146" class="feature">paths_uv</text>
+    <text x="24" y="170" class="feature">paths_vu</text>
+    <text x="24" y="194" class="feature">length3_uv</text>
+    <text x="24" y="218" class="feature">length3_vu</text>
+    <text x="24" y="242" class="feature">common_successors</text>
+    <text x="24" y="266" class="feature">common_predecessors</text>
+    <text x="24" y="290" class="feature">common_undirected_neighbors</text>
+    <text x="24" y="314" class="feature">adamic_adar_undirected</text>
+    <text x="24" y="338" class="feature">resource_allocation_undirected</text>
+    <text x="278" y="122" class="feature">adamic_adar_out_in</text>
+    <text x="278" y="146" class="feature">resource_allocation_out_in</text>
+    <text x="278" y="170" class="feature">jaccard_successors</text>
+    <text x="278" y="194" class="feature">jaccard_predecessors</text>
+    <text x="278" y="218" class="feature">jaccard_undirected</text>
+    <text x="278" y="242" class="feature">jaccard_out_in</text>
+    <text x="278" y="266" class="feature">path_strength_out_in</text>
+    <text x="278" y="290" class="feature">path_share_of_source_out</text>
+    <text x="278" y="314" class="feature">path_share_of_target_in</text>
+    <text x="278" y="338" class="feature">salton / sorensen / hpi / hdi</text>
+
+    <!-- Temporal -->
+    <rect x="590" y="0" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="612" y="22" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="664" y="44" text-anchor="middle" class="count">18 features</text>
+    <text x="734" y="45" class="card-title">Temporal recency</text>
+    <text x="614" y="78" class="why">Is this connection supported by recent activity?</text>
+    <text x="614" y="122" class="feature">recent_paths_uv</text>
+    <text x="614" y="146" class="feature">recent_target_paths_uv</text>
+    <text x="614" y="170" class="feature">recent_recent_paths_uv</text>
+    <text x="614" y="194" class="feature">recent_path_strength_out_in</text>
+    <text x="614" y="218" class="feature">recent_path_share_of_source_out</text>
+    <text x="614" y="242" class="feature">recent_path_share_of_target_in</text>
+    <text x="614" y="266" class="feature">recent_out_7_u</text>
+    <text x="614" y="290" class="feature">recent_in_7_v</text>
+    <text x="614" y="314" class="feature">recent_out_30_u</text>
+    <text x="614" y="338" class="feature">recent_in_30_v</text>
+    <text x="870" y="122" class="feature">log_recent_out_7_u</text>
+    <text x="870" y="146" class="feature">log_recent_in_7_v</text>
+    <text x="870" y="170" class="feature">log_recent_out_30_u</text>
+    <text x="870" y="194" class="feature">log_recent_in_30_v</text>
+    <text x="870" y="218" class="feature">last_out_days_u</text>
+    <text x="870" y="242" class="feature">last_in_days_v</text>
+    <text x="870" y="266" class="feature">log1p_last_out_days_u</text>
+    <text x="870" y="290" class="feature">log1p_last_in_days_v</text>
+
+    <!-- Embeddings -->
+    <rect x="1180" y="0" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="1202" y="22" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="1254" y="44" text-anchor="middle" class="count">15 features</text>
+    <text x="1324" y="45" class="card-title">SVD embedding similarity</text>
+    <text x="1204" y="76" class="why">Low-rank structural similarity across directed,</text>
+    <text x="1204" y="96" class="why">undirected, and transition views.</text>
+    <text x="1204" y="122" class="feature">svd_directed_cosine</text>
+    <text x="1204" y="146" class="feature">svd_directed_dot</text>
+    <text x="1204" y="170" class="feature">svd_directed_l2</text>
+    <text x="1204" y="194" class="feature">svd_directed_reverse_cosine</text>
+    <text x="1204" y="218" class="feature">svd_directed_reverse_dot</text>
+    <text x="1204" y="258" class="feature">svd_undirected_cosine</text>
+    <text x="1204" y="282" class="feature">svd_undirected_dot</text>
+    <text x="1204" y="306" class="feature">svd_undirected_l2</text>
+    <text x="1204" y="330" class="feature">svd_undirected_reverse_dot</text>
+    <text x="1204" y="354" class="feature">svd_undirected_reverse_cosine</text>
+    <text x="1478" y="122" class="feature">svd_transition_cosine</text>
+    <text x="1478" y="146" class="feature">svd_transition_dot</text>
+    <text x="1478" y="170" class="feature">svd_transition_l2</text>
+    <text x="1478" y="194" class="feature">svd_transition_reverse_cosine</text>
+    <text x="1478" y="218" class="feature">svd_transition_reverse_dot</text>
+
+    <!-- Degree -->
+    <rect x="0" y="410" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="22" y="432" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="74" y="454" text-anchor="middle" class="count">16 features</text>
+    <text x="144" y="455" class="card-title">Degree and scale</text>
+    <text x="24" y="488" class="why">How large, popular, or asymmetric are the endpoints?</text>
+    <text x="24" y="532" class="feature">out_deg_u</text>
+    <text x="24" y="556" class="feature">in_deg_u</text>
+    <text x="24" y="580" class="feature">out_deg_v</text>
+    <text x="24" y="604" class="feature">in_deg_v</text>
+    <text x="24" y="628" class="feature">und_deg_u</text>
+    <text x="24" y="652" class="feature">und_deg_v</text>
+    <text x="24" y="676" class="feature">log_out_deg_u</text>
+    <text x="24" y="700" class="feature">log_in_deg_v</text>
+    <text x="278" y="532" class="feature">out_u_x_in_v</text>
+    <text x="278" y="556" class="feature">log_out_u_x_in_v</text>
+    <text x="278" y="580" class="feature">und_u_x_und_v</text>
+    <text x="278" y="604" class="feature">log_und_u_x_und_v</text>
+    <text x="278" y="628" class="feature">out_u_plus_in_v</text>
+    <text x="278" y="652" class="feature">abs_out_u_minus_in_v</text>
+    <text x="278" y="676" class="feature">out_u_to_in_v_ratio</text>
+    <text x="278" y="700" class="feature">in_v_to_out_u_ratio</text>
+
+    <!-- Feeds -->
+    <rect x="590" y="410" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="612" y="432" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="664" y="454" text-anchor="middle" class="count">8 features</text>
+    <text x="734" y="455" class="card-title">Feed and interest overlap</text>
+    <text x="614" y="488" class="why">Do u and v participate in similar feed communities?</text>
+    <text x="614" y="532" class="feature">shared_feeds</text>
+    <text x="614" y="556" class="feature">jaccard_feeds</text>
+    <text x="614" y="580" class="feature">feed_containment_u</text>
+    <text x="614" y="604" class="feature">feed_containment_v</text>
+    <text x="870" y="532" class="feature">feeds_u</text>
+    <text x="870" y="556" class="feature">feeds_v</text>
+    <text x="870" y="580" class="feature">shared_feed_like_sum</text>
+    <text x="870" y="604" class="feature">shared_feed_like_max</text>
+    <!-- Metadata -->
+    <rect x="1180" y="410" width="530" height="370" rx="22" class="card" filter="url(#shadow)"/>
+    <rect x="1202" y="432" width="104" height="32" rx="16" fill="url(#blue)"/>
+    <text x="1254" y="454" text-anchor="middle" class="count">12 features</text>
+    <text x="1324" y="455" class="card-title">Profile activity metadata</text>
+    <text x="1204" y="488" class="why">How visible or active are the source and candidate?</text>
+    <text x="1204" y="532" class="feature">u_followers</text>
+    <text x="1204" y="556" class="feature">u_follows</text>
+    <text x="1204" y="580" class="feature">u_posts</text>
+    <text x="1204" y="604" class="feature">v_followers</text>
+    <text x="1204" y="628" class="feature">v_follows</text>
+    <text x="1204" y="652" class="feature">v_posts</text>
+    <text x="1478" y="532" class="feature">log_u_followers</text>
+    <text x="1478" y="556" class="feature">log_u_follows</text>
+    <text x="1478" y="580" class="feature">log_u_posts</text>
+    <text x="1478" y="604" class="feature">log_v_followers</text>
+    <text x="1478" y="628" class="feature">log_v_follows</text>
+    <text x="1478" y="652" class="feature">log_v_posts</text>
+  </g>
+
+  <g transform="translate(70 970)">
+    <text x="0" y="-9" class="footer">u = source user, v = candidate account, v* = hidden future follow.</text>
+  </g>
+</svg>

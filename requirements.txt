@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+tqdm
+matplotlib
+seaborn
+networkx
+atproto==0.0.54
+

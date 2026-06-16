@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlueTempNet Link Prediction Visualizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="network-bg" aria-hidden="true"></canvas>
+
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">BlueTempNet link prediction</p>
+          <h1>Ranking future follows under candidate difficulty</h1>
+          <p class="lede">
+            A compact visual explorer for the recommendation task: given one Bluesky
+            user and a candidate set, rank the hidden future follows as high as possible.
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </section>
+
+      <section class="toolbar" aria-label="Dashboard controls">
+        <div class="segmented" id="mode-buttons"></div>
+        <div class="segmented metric-tabs" id="metric-buttons"></div>
+      </section>
+
+      <section class="grid top-grid">
+        <article class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Model bakeoff</p>
+              <h2 id="bar-title">Recall@10 on hard candidates</h2>
+            </div>
+            <span class="pill" id="best-pill"></span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </article>
+
+        <article class="panel span-5">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Candidate lens</p>
+              <h2 id="mix-title">Hard mode mix</h2>
+            </div>
+          </div>
+          <div class="mix-stack" id="mix-stack"></div>
+          <div class="candidate-cloud" id="candidate-cloud" aria-hidden="true"></div>
+          <div class="mode-copy" id="mode-copy"></div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel span-6">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Difficulty curve</p>
+              <h2>Recall@10 across candidate modes</h2>
+            </div>
+          </div>
+          <svg id="line-chart" class="chart-svg" viewBox="0 0 760 390" role="img"></svg>
+        </article>
+
+        <article class="panel span-6">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Ranking quality</p>
+              <h2>NDCG@10 heatmap</h2>
+            </div>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel span-5">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Selected model</p>
+              <h2 id="spotlight-title">LightGBM LambdaRank</h2>
+            </div>
+          </div>
+          <p class="spotlight-copy" id="spotlight-copy"></p>
+          <div class="metric-cards" id="spotlight-metrics"></div>
+        </article>
+
+        <article class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Final LightGBM</p>
+              <h2>Top feature importances</h2>
+            </div>
+          </div>
+          <div class="feature-bars" id="feature-bars"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
